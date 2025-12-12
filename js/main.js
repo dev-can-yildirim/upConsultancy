@@ -18,38 +18,30 @@ import {
 } from "./render.js";
 
 document.addEventListener("DOMContentLoaded", async () => {
-  // get-started adında ki buton tıklanınca alert
+  const path = window.location.pathname.toLowerCase();
   const faqs = await fetchData("faqs");
   const button = document.querySelector(".m-right button");
 
   if (button) {
     button.addEventListener("click", () => {
-      alert("Buton Tıklandı");
+      alert("Buton tiklandi");
     });
   }
-  if (
-    window.location.pathname.includes("index") ||
-    window.location.pathname === "/" ||
-    window.location.pathname === "upconsultancy"
-  ) {
-    const data = await fetchData("feature-section");
-    const dataServices = await fetchData("services-card");
-    createWhyUsSection();
-    createFeaturesSection(data);
-    createHamburgerButton();
-    createStructureCard(dataServices);
 
-    createFaqSection(faqs);
-    createContactSection();
-    createNewsletterSection();
-    createFooterSection();
-  } else if (window.location.pathname.includes("login")) {
-    // login sayfasında render olacak kodlar buraya gelecek
+  const isLoginPage = path.includes("login");
+  const isPricingPage = path.includes("pricing");
+  const isSignupPage = path.includes("signup");
+  const isBlogPage = path.includes("blog");
+  const isServicesPage = path.includes("services");
+
+  if (isLoginPage) {
     createLoginSignUpForm("login");
-  } else if (window.location.pathname.includes("pricing")) {
+    return;
+  }
+
+  if (isPricingPage) {
     createHamburgerButton();
     contactSectionLocalStorage();
-    // pricing sayfasında render olacak kodlar buraya gelecek
     const pricing = await fetchData("pricing");
     createPricingSection(pricing);
 
@@ -57,10 +49,15 @@ document.addEventListener("DOMContentLoaded", async () => {
     createContactSection();
     createNewsletterSection();
     createFooterSection();
-  } else if (window.location.pathname.includes("signup")) {
-    // signUp sayfasında render olacak kodlar buraya gelecek
+    return;
+  }
+
+  if (isSignupPage) {
     createLoginSignUpForm("signup");
-  } else if (window.location.pathname.includes("blog")) {
+    return;
+  }
+
+  if (isBlogPage) {
     const data = await fetchData("blog-posts");
     const blogs = await fetchData("blog-post-cards");
     createHamburgerButton();
@@ -69,16 +66,29 @@ document.addEventListener("DOMContentLoaded", async () => {
     createContactSection();
     createNewsletterSection();
     createFooterSection();
-    // blog sayfasında render olacak kodlar buraya gelecek
-  } else if (window.location.pathname.includes("services")) {
-    createDetailedServicesSection();
+    return;
+  }
 
-    // services sayfasında render olacak kodlar buraya gelecek
+  if (isServicesPage) {
+    createDetailedServicesSection();
     createHamburgerButton();
     contactSectionLocalStorage();
     createFaqSection(faqs);
     createContactSection();
     createNewsletterSection();
     createFooterSection();
+    return;
   }
+
+  const data = await fetchData("feature-section");
+  const dataServices = await fetchData("services-card");
+  createWhyUsSection();
+  createFeaturesSection(data);
+  createHamburgerButton();
+  createStructureCard(dataServices);
+
+  createFaqSection(faqs);
+  createContactSection();
+  createNewsletterSection();
+  createFooterSection();
 });
