@@ -34,6 +34,27 @@ document.addEventListener("DOMContentLoaded", async () => {
   const isBlogPage = path.includes("blog");
   const isServicesPage = path.includes("services");
 
+  const setActiveNav = () => {
+    const navLinks = document.querySelectorAll(".nav-link");
+    navLinks.forEach((link) => link.classList.remove("active"));
+
+    const activate = (match) => {
+      const link = Array.from(navLinks).find((item) =>
+        (item.getAttribute("href") || "").includes(match)
+      );
+      if (link) link.classList.add("active");
+    };
+
+    if (isBlogPage) return activate("blog");
+    if (isPricingPage) return activate("pricing");
+    if (isServicesPage) return activate("services");
+    if (isLoginPage) return activate("login");
+    if (isSignupPage) return activate("signup");
+    return activate("index");
+  };
+
+  setActiveNav();
+
   if (isLoginPage) {
     createLoginSignUpForm("login");
     return;

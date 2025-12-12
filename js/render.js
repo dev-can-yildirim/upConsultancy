@@ -90,7 +90,7 @@ const createLoginSignUpForm = async (formType) => {
       <div class="password-wrapper">
         <input type="${config.passwordField.type}" placeholder="${config.passwordField.placeholder}" name="${config.passwordField.name}" />
         <button type="button" class="password-toggle-icon" id="togglePassword" aria-label="Toggle password">
-          <img src="/images/login-signup-images/eye-vector-consulty.svg" alt="">
+          <img src="./images/login-signup-images/eye-vector-consulty.svg" alt="">
         </button>
       </div>
 
@@ -109,7 +109,7 @@ const createLoginSignUpForm = async (formType) => {
     </form>
 
     <button class="google-btn">
-      <img src="/images/login-signup-images/google-icon.svg" alt="">
+      <img src="./images/login-signup-images/google-icon.svg" alt="">
       Or ${config.submitText} with Google
     </button>
 
@@ -196,7 +196,7 @@ const blogPagination = async (data) => {
 
     const prevButton = document.createElement("button");
     prevButton.className = "prev-button";
-    prevButton.innerHTML = `<img class="prev-button-image" src="/images/blog-section-images/left-arrow.svg" alt=""> Previous `;
+    prevButton.innerHTML = `<img class="prev-button-image" src="./images/blog-section-images/left-arrow.svg" alt=""> Previous `;
     prevButton.disabled = currentPage === 1;
 
     prevButton.addEventListener("click", () => {
@@ -230,7 +230,7 @@ const blogPagination = async (data) => {
 
     const nextButton = document.createElement("button");
     nextButton.className = "next-button";
-    nextButton.innerHTML = `Next<img class="next-button-image" src="/images/blog-section-images/right-arrow.svg" alt="">  `;
+    nextButton.innerHTML = `Next<img class="next-button-image" src="./images/blog-section-images/right-arrow.svg" alt="">  `;
     nextButton.disabled = currentPage === totalPage;
 
     nextButton.addEventListener("click", () => {
@@ -343,7 +343,7 @@ const createFaqSection = async (faqs) => {
         <button class="faq-question">
             <span class="faq-question-text">${faq.question}</span>
             <span class="faq-icon">
-                <img src="../../images/faq-section/arrow1.svg" alt="ikon">
+                <img src="./images/faq-section/arrow1.svg" alt="ikon">
             </span>
         </button>
         <div class="faq-answer hidden">
@@ -460,38 +460,38 @@ const createDetailedServicesSection = () => {
     {
       title: "Fast workmanship, precise consultation",
       desc: "Defines our commitment to delivering tailored, high-quality business solutions with speed and accuracy. Through streamlined processes, expert teams, and data-driven strategies, we ensure rapid execution without compromising precision. Our customized, actionable insights help businesses make swift, confident decisions, driving measurable results and long-term success in an ever-changing market.",
-      icon: "../../images/detailed-services/icon-1.svg",
-      image: "../../images/detailed-services/service-img-1.svg"
+      icon: "./images/detailed-services/icon-1.svg",
+      image: "./images/detailed-services/service-img-1.svg"
     },
     {
       title: "Lower prices with lots of variety",
       desc: "Reflects our dedication to offering affordable solutions without compromising on choice. We provide a wide range of options tailored to diverse needs, ensuring quality and value at competitive prices. Whether you're looking for specific solutions or exploring new opportunities, our extensive selection guarantees satisfaction while keeping costs low.",
-      icon: "../../images/detailed-services/icon-2.svg",
-      image: "../../images/detailed-services/service-img-2.svg"
+      icon: "./images/detailed-services/icon-2.svg",
+      image: "./images/detailed-services/service-img-2.svg"
     },
     {
       title: "Detailed analysis of sales graph data",
       desc: "Highlights our expertise in transforming complex sales data into clear, actionable insights. By thoroughly analyzing sales trends, patterns, and performance metrics, we help businesses identify opportunities, optimize strategies, and drive growth with data-backed decisions.",
-      icon: "../../images/detailed-services/icon-3.svg",
-      image: "../../images/detailed-services/service-img-3.svg"
+      icon: "./images/detailed-services/icon-3.svg",
+      image: "./images/detailed-services/service-img-3.svg"
     },
     {
       title: "Management and strategy consultant",
       desc: "Offers expert guidance to optimize business operations and drive sustainable growth. Through tailored strategies and effective management solutions, we help organizations overcome challenges, streamline processes, and achieve their long-term goals with confidence and precision.",
-      icon: "../../images/detailed-services/icon-4.svg",
-      image: "../../images/detailed-services/service-img-4.svg"
+      icon: "./images/detailed-services/icon-4.svg",
+      image: "./images/detailed-services/service-img-4.svg"
     },
     {
       title: "Communicative with ease of discussion",
       desc: "Reflects our commitment to open, clear, and effective communication, fostering an environment where ideas and feedback flow effortlessly. We prioritize active listening and collaboration to ensure discussions are productive, seamless, and tailored to your needs.",
-      icon: "../../images/detailed-services/icon-5.svg",
-      image: "../../images/detailed-services/service-img-5.svg"
+      icon: "./images/detailed-services/icon-5.svg",
+      image: "./images/detailed-services/service-img-5.svg"
     },
     {
       title: "Open for feedback and review",
       desc: "emphasizes our commitment to continuous improvement and collaboration. We value client input, encourage open dialogue, and remain flexible to refine solutions, ensuring outcomes align perfectly with your goals and expectations.",
-      icon: "../../images/detailed-services/icon-6.svg",
-      image: "../../images/detailed-services/service-img-6.svg"
+      icon: "./images/detailed-services/icon-6.svg",
+      image: "./images/detailed-services/service-img-6.svg"
     }
   ];
   const section = document.getElementById("services")
