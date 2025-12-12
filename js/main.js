@@ -27,7 +27,11 @@ document.addEventListener("DOMContentLoaded", async () => {
       alert("Buton Tıklandı");
     });
   }
-  if (window.location.pathname.includes("index")) {
+  if (
+    window.location.pathname.includes("index") ||
+    window.location.pathname === "/" ||
+    window.location.pathname === "upconsultancy"
+  ) {
     const data = await fetchData("feature-section");
     const dataServices = await fetchData("services-card");
     createWhyUsSection();
@@ -63,19 +67,18 @@ document.addEventListener("DOMContentLoaded", async () => {
     blogPagination(data);
     createBlogSection(blogs);
     createContactSection();
-        createNewsletterSection();
+    createNewsletterSection();
     createFooterSection();
     // blog sayfasında render olacak kodlar buraya gelecek
   } else if (window.location.pathname.includes("services")) {
-    
     createDetailedServicesSection();
-  
+
     // services sayfasında render olacak kodlar buraya gelecek
     createHamburgerButton();
     contactSectionLocalStorage();
-     createFaqSection(faqs);
+    createFaqSection(faqs);
     createContactSection();
-     createNewsletterSection();
+    createNewsletterSection();
     createFooterSection();
   }
 });
